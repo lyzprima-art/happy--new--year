@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10002b">
+  <title>Happy New Year 2027!</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, #7b2cbf 0%, transparent 40%),
+        linear-gradient(135deg, #10002b, #240046, #3c096c);
+    }
+
+    .background-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255, 200, 0, 0.15), transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 170, 0.18), transparent 25%);
+      animation: glow 5s ease-in-out infinite alternate;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .card {
+      width: min(700px, 100%);
+      padding: clamp(28px, 7vw, 60px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: #ffd166;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: clamp(2.5rem, 10vw, 6rem);
+      line-height: 0.95;
+      text-shadow: 0 0 25px rgba(255, 209, 102, 0.45);
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 12px;
+      color: #ffd166;
+    }
+
+    .message {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .time-box {
+      padding: 16px 8px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .time-box strong {
+      display: block;
+      color: #ffd166;
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+    }
+
+    .time-box small {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    button {
+      min-width: 190px;
+      padding: 15px 24px;
+      border: 0;
+      border-radius: 999px;
+      color: #240046;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ffd166, #ffb703);
+      box-shadow: 0 8px 25px rgba(255, 183, 3, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(255, 183, 3, 0.48);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes glow {
+      from {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 32px 16px;
+        border-radius: 22px;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .background-glow {
+        animation: none;
+      }
+
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-glow"></div>
+  <canvas id="confetti"></canvas>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">A new beginning</p>
+
+      <h1>
+        Happy New Year
+        <span>2027!</span>
+      </h1>
+
+      <p class="message">
+        May this year bring you happiness, success, good health,
+        and countless beautiful memories. Wishing you and your
+        loved ones a wonderful New Year!
+      </p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <small>Days</small>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <small>Hours</small>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <small>Minutes</small>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <small>Seconds</small>
+        </div>
+      </div>
+
+      <button id="celebrateButton" type="button">
+        Celebrate 🎉
+      </button>
+
+      <p class="footer">Cheers to fresh starts and bright adventures!</p>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("confetti");
+    const context = canvas.getContext("2d");
+    const pieces = [];
+    const colors = ["#ffd166", "#ff006e", "#00f5d4", "#3a86ff", "#ffffff"];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function resizeCanvas() {
+      const pixelRatio = window.devicePixelRatio || 1;
+
+      canvas.width = window.innerWidth * pixelRatio;
+      canvas.height = window.innerHeight * pixelRatio;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    function createConfetti(amount = 180) {
+      if (reduceMotion) return;
+
+      for (let i = 0; i < amount; i++) {
+        pieces.push({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * window.innerHeight * 0.4,
+          width: 5 + Math.random() * 7,
+          height: 8 + Math.random() * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedX: Math.random() * 4 - 2,
+          speedY: 2 + Math.random() * 4,
+          rotation: Math.random() * Math.PI,
+          rotationSpeed: Math.random() * 0.2 - 0.1,
+          life: 0
+        });
+      }
+    }
+
+    function animateConfetti() {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = pieces.length - 1; i >= 0; i--) {
+        const piece = pieces[i];
+
+        piece.x += piece.speedX;
+        piece.y += piece.speedY;
+        piece.rotation += piece.rotationSpeed;
+        piece.life++;
+
+        context.save();
+        context.translate(piece.x, piece.y);
+        context.rotate(piece.rotation);
+        context.fillStyle = piece.color;
+        context.fillRect(
+          -piece.width / 2,
+          -piece.height / 2,
+          piece.width,
+          piece.height
+        );
+        context.restore();
+
+        if (piece.y > window.innerHeight + 30 || piece.life > 500) {
+          pieces.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateConfetti);
+    }
+
+    const targetDate = new Date("2027-01-01T00:00:00");
+
+    function updateCountdown() {
+      const difference = targetDate.getTime() - Date.now();
+
+      if (difference <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div class="time-box" style="grid-column: 1 / -1">' +
+          "<strong>It's 2027!</strong>" +
+          "<small>Happy New Year</small>" +
+          "</div>";
+        return;
+      }
+
+      const day = 1000 * 60 * 60 * 24;
+      const hour = 1000 * 60 * 60;
+      const minute = 1000 * 60;
+
+      document.getElementById("days").textContent =
+        String(Math.floor(difference / day)).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(Math.floor((difference % day) / hour)).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(Math.floor((difference % hour) / minute)).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(Math.floor((difference % minute) / 1000)).padStart(2, "0");
+    }
+
+    document
+      .getElementById("celebrateButton")
+      .addEventListener("click", () => createConfetti(250));
+
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    animateConfetti();
+
+    setTimeout(() => createConfetti(180), 300);
+  </script>
+</body>
+</html>
